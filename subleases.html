@@ -28,7 +28,8 @@
 <footer>Built by Cordelia Prendergast · BMIS 235 · Concept demo, not affiliated with or endorsed by Gonzaga University. Listings and crowd levels are sample data.</footer>
 <script>
 /* AI piece 1: sublease filter (made with Claude).
-   REWRITE THIS IN YOUR OWN WORDS before you turn it in. */
+   What it does: It lets the user pick a season (spring, summer or the following year) and shows the subleasing option for that season. The All tab shows all of them again. 
+   How it works: Each button and listing has a season, and then when you click the button, it shows the listings offered in that season and hide the ones that aren't. */
 const chips = document.querySelectorAll('.chip');
 const cards = document.querySelectorAll('#list .card');
 chips.forEach(function (chip) {
