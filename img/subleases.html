@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<!-- Author: Cordelia Prendergast · BMIS 235 HTML-4 -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="author" content="Cordelia Prendergast">
+<title>Subleases · Kampus</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header><span class="logo">K</span> <strong>KAMPUS</strong><nav class="menu"><a href="index.html">Home</a><a href="subleases.html" class="on">Subleases</a><a href="events.html">Events</a><a href="gym.html">Gym</a></nav></header>
+<main>
+<p class="kicker">Off-campus · Logan and nearby</p>
+<h1>Subleases</h1>
+<p class="lead">Rooms other Zags need to fill. Tap a season to filter.</p>
+<div class="chips" id="chips">
+ <button class="chip on" data-f="all">All</button><button class="chip" data-f="Spring">Spring</button>
+ <button class="chip" data-f="Summer">Summer</button><button class="chip" data-f="Next year">Next year</button>
+</div>
+<div class="cards" id="list">
+ <article class="card" data-s="Spring"><span class="tag">Spring</span><h3>Room in a 4BR house in Logan</h3><p class="price">$625/mo</p><p>8 min walk · 1 room · shared bath · Jan to May 2027</p></article>
+ <article class="card" data-s="Spring"><span class="tag">Spring</span><h3>Private room two blocks from campus</h3><p class="price">$580/mo</p><p>6 min walk · own bath · Jan to May 2027</p></article>
+ <article class="card" data-s="Summer"><span class="tag">Summer</span><h3>Studio near the river</h3><p class="price">$700/mo</p><p>12 min walk · whole unit · May to Aug 2027</p></article>
+ <article class="card" data-s="Next year"><span class="tag">Next year</span><h3>2 rooms in a 5BR on Hamilton</h3><p class="price">$550/mo</p><p>10 min walk · shared bath · Aug 2027 to May 2028</p></article>
+</div>
+</main>
+<footer>Built by Cordelia Prendergast · BMIS 235 · Concept demo, not affiliated with or endorsed by Gonzaga University. Listings and crowd levels are sample data.</footer>
+<script>
+/* AI piece 1: sublease filter (made with Claude).
+   REWRITE THIS IN YOUR OWN WORDS before you turn it in. */
+const chips = document.querySelectorAll('.chip');
+const cards = document.querySelectorAll('#list .card');
+chips.forEach(function (chip) {
+  chip.addEventListener('click', function () {
+    chips.forEach(function (c) { c.classList.remove('on'); });
+    chip.classList.add('on');
+    cards.forEach(function (card) {
+      const show = chip.dataset.f === 'all' || card.dataset.s === chip.dataset.f;
+      card.style.display = show ? '' : 'none';
+    });
+  });
+});
+</script>
+</body>
+</html>
