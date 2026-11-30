@@ -19,7 +19,7 @@ a.card:hover{border-color:var(--red)}
 .card p{margin:.2rem 0;color:var(--muted)}
 .price{color:var(--text)!important;font-weight:700;font-size:1.2rem}
 .tag{display:inline-block;font-size:.7rem;text-transform:uppercase;letter-spacing:.08em;background:var(--line);padding:.15rem .5rem;border-radius:6px}
-.tag.red{background:var(--red)}
+.tag.red{background:var(--red);color:#fff}
 .chips{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:1rem}
 .chip{font:inherit;color:var(--muted);background:transparent;border:1px solid var(--line);border-radius:999px;padding:.4rem .9rem;cursor:pointer}
 .chip.on{background:var(--text);color:var(--bg)}
