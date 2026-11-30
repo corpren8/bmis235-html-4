@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<!-- Author: Cordelia Prendergast · BMIS 235 HTML-4 -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="author" content="Cordelia Prendergast">
+<title>The Gym · Kampus</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header><span class="logo">K</span> <strong>KAMPUS</strong><nav class="menu"><a href="index.html">Home</a><a href="subleases.html">Subleases</a><a href="events.html">Events</a><a href="gym.html" class="on">Gym</a></nav></header>
+<main>
+<p class="kicker">Rudolf Fitness Center</p>
+<h1>The Gym</h1>
+<p class="lead">How busy it gets, hour by hour, before you walk over. Pick an area and tap a bar.</p>
+<div class="chips" id="areas">
+ <button class="chip on" data-a="cardio">Weight &amp; cardio floor</button>
+ <button class="chip" data-a="courts">Basketball courts</button>
+</div>
+<section class="card">
+ <h3 id="name">Weight &amp; cardio floor</h3>
+ <p class="big"><span id="pct">78%</span> <small id="when">full at 6 PM</small></p>
+ <div class="bars" id="bars"></div>
+ <p class="note">Sample estimates. Check RFC hours before you go.</p>
+</section>
+</main>
+<footer>Built by Cordelia Prendergast · BMIS 235 · Concept demo, not affiliated with or endorsed by Gonzaga University. Listings and crowd levels are sample data.</footer>
+<script>
+/* AI piece 2: gym crowd chart (made with Claude).
+   REWRITE THIS IN YOUR OWN WORDS before you turn it in. */
+const hours = ['6a','8a','10a','12p','2p','4p','6p','8p','10p'];
+const data = {
+  cardio: { name: 'Weight & cardio floor', v: [15,25,30,40,45,65,78,55,30] },
+  courts: { name: 'Basketball courts',      v: [5,10,20,30,45,70,90,60,25] }
+};
+let area = 'cardio';
+const bars = document.getElementById('bars');
+function show(i) {
+  document.getElementById('pct').textContent = data[area].v[i] + '%';
+  document.getElementById('when').textContent = 'full at ' + hours[i].replace('a',' AM').replace('p',' PM');
+  bars.querySelectorAll('.bar').forEach(function (b, n) { b.classList.toggle('sel', n === i); });
+}
+function draw() {
+  document.getElementById('name').textContent = data[area].name;
+  bars.innerHTML = '';
+  data[area].v.forEach(function (val, i) {
+    const b = document.createElement('button');
+    b.className = 'bar';
+    b.style.height = val + '%';
+    b.title = hours[i];
+    b.innerHTML = '<span>' + hours[i] + '</span>';
+    b.addEventListener('click', function () { show(i); });
+    bars.appendChild(b);
+  });
+  show(data[area].v.indexOf(Math.max.apply(null, data[area].v)));
+}
+document.querySelectorAll('#areas .chip').forEach(function (c) {
+  c.addEventListener('click', function () {
+    document.querySelectorAll('#areas .chip').forEach(function (x) { x.classList.remove('on'); });
+    c.classList.add('on'); area = c.dataset.a; draw();
+  });
+});
+draw();
+</script>
+</body>
+</html>
